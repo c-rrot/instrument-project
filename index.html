@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://use.typekit.net/shr3qqj.css">
+</head>
+<body>
+
+<h1> little <br> machine</h1>
+
+    <div id="button-stack" aria-label="Drum controls">
+        Drum CONTROLS
+        <br>
+        <div id="button-1" class="button"><button>slow drums</button></div>
+        <div id="button-2" class="button"><button>fast drums</button></div>
+        <div id="button-3" class="button"><button>thumpy drums</button></div>
+         <div id="button-4" class="button"><button>stop sounds</button></div>
+        
+         
+    </div>
+
+    <div id="rectangle-stack" aria-label="Stack of red rectangles">
+        <label id="volume-control" for="rectangle-volume">
+            Rectangle volume
+            <input id="rectangle-volume" type="range" min="0" max="100" value="70">
+       
+        </label>
+        <div id="rectangle-1" class="rectangle"></div>
+        <div id="rectangle-2" class="rectangle"></div>
+        <div id="rectangle-3" class="rectangle"></div>
+        <div id="rectangle-4" class="rectangle"></div>
+        <div id="rectangle-5" class="rectangle"></div>
+        <div id="rectangle-6" class="rectangle"></div> 
+        <div id="rectangle-7" class="rectangle"></div> 
+    </div>
+
+    <div id="button-stack" aria-label="Drum controls">
+      synth controls
+        <br>
+        <div id="button-5" class="button"><button>abstract synth</button></div>
+        <div id="button-6" class="button"><button>slow synth</button></div>
+        <div id="button-7" class="button"><button>glitchy synth</button></div>
+         <div id="button-8" class="button"><button>dream synth</button></div>
+        
+          <label id="volume-control" for="synth-volume">
+            synth volume
+            <input id="synth-volume" type="range" min="0" max="100" value="70">
+         
+    </div>
+
+ 
+
+    <script>
+
+
+
+  const soundA = new Audio("sounds/a.wav");
+  const soundB = new Audio("sounds/c.wav");
+  const soundC= new Audio("sounds/d.wav");
+  const soundD = new Audio("sounds/f.wav");
+  const soundE = new Audio("sounds/h.wav");
+  const soundF = new Audio("sounds/u.wav");
+  const soundG = new Audio("sounds/w.wav");
+const soundslow = new Audio("sounds/slow.wav");
+const soundfast = new Audio("sounds/fast.wav");
+const soundthump= new Audio("sounds/thump.wav");
+const soundstop = new Audio("sounds/stop.wav");
+const sounds5= new Audio("sounds/abstract.wav");
+const sounds6= new Audio("sounds/synthpad.wav");
+const sounds7= new Audio("sounds/looplayers.wav");
+const sounds8= new Audio("sounds/dream.wav");
+
+
+  const rectangleSounds = [soundA, soundB, soundC, soundD, soundE, soundF, soundG];
+  const rectangleVolumeControl = document.getElementById("rectangle-volume");
+
+  const synthSounds = [sounds5, sounds6, sounds7, sounds8];
+  const synthVolumeControl = document.getElementById("synth-volume");
+  
+  synthVolumeControl.addEventListener("input", function () {
+      const volume = Number(synthVolumeControl.value) / 100;
+      synthSounds.forEach(function (sound) {
+          sound.volume = volume;
+      });
+  });
+
+
+
+  rectangleSounds.forEach(function (sound) {
+      sound.volume = Number(rectangleVolumeControl.value) / 100;
+  });
+
+  rectangleVolumeControl.addEventListener("input", function () {
+      const volume = Number(rectangleVolumeControl.value) / 100;
+      rectangleSounds.forEach(function (sound) {
+          sound.volume = volume;
+      });
+  });
+
+document.getElementById("button-5").addEventListener("click", function () {
+    sounds5.currentTime = 0;
+    sounds5.play(); 
+  });
+
+  document.getElementById("button-6").addEventListener("click", function () {
+    sounds6.currentTime = 0;
+    sounds6.play(); 
+  });
+
+  document.getElementById("button-7").addEventListener("click", function () {
+    sounds7.currentTime = 0;
+    sounds7.play(); 
+  });
+
+  document.getElementById("button-8").addEventListener("click", function () {
+    sounds8.currentTime = 0;
+    sounds8.play(); 
+  });
+
+
+
+document.getElementById("button-4").addEventListener("click", function () {
+    window.location.reload();
+});
+
+document.getElementById("button-1").addEventListener("click", function () {
+    soundslow.currentTime = 0;
+    soundslow.play();
+  });
+
+document.getElementById("button-2").addEventListener("click", function () {
+    soundfast.currentTime = 0;
+    soundfast.play();
+  });
+
+document.getElementById("button-3").addEventListener("click", function () {
+    soundthump.currentTime = 0;
+    soundthump.play();
+  });
+
+document.getElementById("rectangle-1").addEventListener("mouseenter", function () {
+    soundA.currentTime = 0;
+    soundA.play();
+  });
+  document.getElementById("rectangle-2").addEventListener("mouseenter", function () {
+    soundB.currentTime = 0;
+    soundB.play();
+  });
+
+  document.getElementById("rectangle-3").addEventListener("mouseenter", function () {
+    soundC.currentTime = 0;
+    soundC.play();
+  });
+
+  document.getElementById("rectangle-4").addEventListener("mouseenter", function () {
+    soundD.currentTime = 0;
+    soundD.play();
+  });
+
+  document.getElementById("rectangle-5").addEventListener("mouseenter", function () {
+    soundE.currentTime = 0;
+    soundE.play();
+  });
+
+  document.getElementById("rectangle-6").addEventListener("mouseenter", function () {
+    soundF.currentTime = 0;
+    soundF.play();
+  });
+
+  document.getElementById("rectangle-7").addEventListener("mouseenter", function () {
+    soundG.currentTime = 0;
+    soundG.play();
+  });
+   
+    </script>
+</body>
+</html>
